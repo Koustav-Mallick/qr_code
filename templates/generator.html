@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Generate QR Code | QR Studio{% endblock %}
+
+{% block content %}
+<section class="page-intro page-width">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> 01 / CREATE</div>
+    <h1>Turn anything into<br>a <em>QR code.</em></h1>
+    <p>Paste a website link, a message, or any text you want to share. Your code will be ready to download in seconds.</p>
+</section>
+
+<section class="tool-workspace page-width generator-layout">
+    <div class="tool-card input-card">
+        <div class="card-heading"><div><div class="section-kicker">YOUR CONTENT</div><h2>What should the code open?</h2></div><span class="step-badge">01</span></div>
+        <form id="generate-form" data-endpoint="{{ url_for('generate_qr') }}">
+            <label for="qr-data">TEXT OR URL</label>
+            <textarea id="qr-data" name="data" rows="6" maxlength="3000" placeholder="https://yourwebsite.com" required></textarea>
+            <div class="input-meta"><span id="char-count">0 / 3,000 characters</span><span>Text · Links · Messages</span></div>
+            <div class="form-error" id="generate-error" role="alert" hidden></div>
+            <button class="button button-primary full-button" type="submit" id="generate-button">Generate QR code <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="privacy-note"><span>✦</span> Your content is processed to create the QR code. It isn't stored on a server.</div>
+    </div>
+
+    <aside class="tool-card preview-card">
+        <div class="card-heading"><div><div class="section-kicker">LIVE OUTPUT</div><h2>Your QR preview</h2></div><span class="live-status"><i></i> READY</span></div>
+        <div class="qr-preview" id="qr-preview">
+            <div class="preview-placeholder" id="preview-placeholder"><div class="placeholder-symbol">▦</div><strong>Your code will appear here</strong><span>Enter content and generate your QR.</span></div>
+            <img id="qr-image" alt="Generated QR code" hidden>
+        </div>
+        <div class="preview-details"><div><strong id="qr-status">Waiting for input</strong><span id="qr-substatus">PNG output · High contrast</span></div><a class="button button-secondary download-button is-disabled" id="download-link" href="#" download="qr-studio-code.png" aria-disabled="true">↓ Download PNG</a></div>
+        <div class="preview-tip"><span>TIP</span> Keep a little white space around your QR code when printing it.</div>
+    </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/generator.js') }}"></script>
+{% endblock %}

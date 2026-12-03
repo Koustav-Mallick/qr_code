@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}QR Studio | Generate, Scan & Manage QR Codes{% endblock %}
+
+{% block content %}
+<section class="home-hero page-width">
+    <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ALL-IN-ONE QR WORKSPACE</div>
+        <h1>Make it<br><em>scannable.</em></h1>
+        <p>Create QR codes from text or links, scan codes from an image or your camera, and keep your recent work close at hand.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{{ url_for('generator') }}">Generate a QR code <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="{{ url_for('scanner') }}">Scan a code <span aria-hidden="true">⌗</span></a>
+        </div>
+        <div class="hero-proof"><span class="proof-check">✓</span> No account required <span class="proof-separator">·</span> Free to use <span class="proof-separator">·</span> Works in your browser</div>
+    </div>
+
+    <div class="hero-visual" aria-label="QR Studio feature preview">
+        <div class="visual-topline"><span>QR STUDIO / WORKSPACE</span><span class="online-indicator">● READY</span></div>
+        <div class="visual-center">
+            <div class="visual-qr" aria-hidden="true">
+                <span class="finder finder-one"></span>
+                <span class="finder finder-two"></span>
+                <span class="finder finder-three"></span>
+                <span class="qr-dot dot-one"></span><span class="qr-dot dot-two"></span>
+                <span class="qr-dot dot-three"></span><span class="qr-dot dot-four"></span>
+                <span class="qr-dot dot-five"></span><span class="qr-dot dot-six"></span>
+                <span class="qr-dot dot-seven"></span><span class="qr-dot dot-eight"></span>
+            </div>
+            <div class="visual-caption"><strong>Ready when you are.</strong><span>Generate · Scan · Keep moving</span></div>
+        </div>
+        <div class="visual-bottom">
+            <div><span class="mini-icon">▦</span><span><strong>Generator</strong><small>Turn links into codes</small></span></div>
+            <div><span class="mini-icon">⌗</span><span><strong>Scanner</strong><small>Read codes instantly</small></span></div>
+            <div><span class="mini-icon">↺</span><span><strong>History</strong><small>Pick up where you left off</small></span></div>
+        </div>
+        <span class="visual-orbit orbit-one"></span>
+        <span class="visual-orbit orbit-two"></span>
+    </div>
+</section>
+
+<section class="quick-section page-width">
+    <div class="section-heading">
+        <div><div class="section-kicker">THE TOOLKIT</div><h2>Everything you need.<br><em>Nothing you don't.</em></h2></div>
+        <p>Three focused tools. One clean workspace. Jump straight into the task at hand.</p>
+    </div>
+    <div class="feature-grid">
+        <a class="feature-card" href="{{ url_for('generator') }}">
+            <div class="feature-icon">▦</div><span class="feature-index">01 / CREATE</span>
+            <h3>Generate QR codes</h3><p>Turn website links, messages and plain text into downloadable QR codes.</p>
+            <span class="feature-link">Open generator <b>↗</b></span>
+        </a>
+        <a class="feature-card" href="{{ url_for('scanner') }}">
+            <div class="feature-icon">⌗</div><span class="feature-index">02 / DECODE</span>
+            <h3>Scan any QR code</h3><p>Upload an image or use your camera to reveal the content behind a code.</p>
+            <span class="feature-link">Open scanner <b>↗</b></span>
+        </a>
+        <a class="feature-card" href="{{ url_for('history') }}">
+            <div class="feature-icon">↺</div><span class="feature-index">03 / REVISIT</span>
+            <h3>Keep your history</h3><p>Find recently generated and scanned codes saved in this browser.</p>
+            <span class="feature-link">View history <b>↗</b></span>
+        </a>
+    </div>
+</section>
+
+<section class="steps-section">
+    <div class="steps-inner page-width">
+        <div class="steps-intro"><div class="section-kicker">A SIMPLE FLOW</div><h2>From input<br>to <em>instant output.</em></h2><p>QR Studio keeps the process straightforward, so you can focus on what you're sharing.</p></div>
+        <div class="steps-list">
+            <div class="step-item"><span>01</span><div><strong>Choose your tool</strong><p>Generate a code or scan one you already have.</p></div></div>
+            <div class="step-item"><span>02</span><div><strong>Add your content</strong><p>Enter a link, upload an image, or start your camera.</p></div></div>
+            <div class="step-item"><span>03</span><div><strong>Get your result</strong><p>Download the QR code or copy the decoded content.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="home-bottom page-width">
+    <div><div class="section-kicker">READY TO START?</div><h2>Your next QR code is<br>one step away.</h2></div>
+    <a class="button button-primary" href="{{ url_for('generator') }}">Start generating <span aria-hidden="true">↗</span></a>
+</section>
+{% endblock %}

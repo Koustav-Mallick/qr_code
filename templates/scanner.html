@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Scan QR Code | QR Studio{% endblock %}
+
+{% block content %}
+<section class="page-intro page-width">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> 02 / DECODE</div>
+    <h1>What's behind<br>the <em>code?</em></h1>
+    <p>Upload a QR image or use your device camera. The decoded content will appear here, ready to copy.</p>
+</section>
+
+<section class="tool-workspace page-width scanner-layout">
+    <div class="tool-card scanner-input-card">
+        <div class="card-heading"><div><div class="section-kicker">CHOOSE A METHOD</div><h2>Bring your QR code</h2></div><span class="step-badge">02</span></div>
+        <div class="upload-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose a QR image or drop one here">
+            <input type="file" id="qr-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <div class="upload-icon">↑</div>
+            <strong>Drop an image here</strong>
+            <span>or <button type="button" id="browse-btn" class="text-button">browse files</button></span>
+            <small>PNG, JPG, JPEG, WEBP · Maximum 10 MB</small>
+        </div>
+        <div class="or-divider"><span>OR USE YOUR CAMERA</span></div>
+        <button class="button button-secondary camera-button" id="camera-btn" type="button"><span aria-hidden="true">◎</span> Start camera</button>
+        <div class="camera-wrap" id="camera-wrap" hidden>
+            <video id="camera-video" autoplay playsinline muted></video>
+            <div class="camera-overlay" aria-hidden="true"><span></span></div>
+            <button class="camera-stop" id="stop-camera" type="button">Stop camera</button>
+        </div>
+        <div class="scan-feedback" id="scan-message" role="status" aria-live="polite">Ready to scan when you are.</div>
+    </div>
+
+    <aside class="tool-card decoded-card">
+        <div class="card-heading"><div><div class="section-kicker">SCAN RESULT</div><h2>Decoded content</h2></div><span class="live-status"><i></i> DETECTION</span></div>
+        <div class="scan-empty" id="scan-empty"><div class="empty-scan-symbol">⌗</div><strong>No code detected yet</strong><span>Your scanned content will appear here.</span></div>
+        <div class="decoded-content" id="decoded" hidden>
+            <div class="decoded-success"><span>✓</span><div><strong>QR code detected</strong><small>Content successfully decoded</small></div></div>
+            <label for="decoded-text">DECODED TEXT</label>
+            <textarea id="decoded-text" readonly rows="7"></textarea>
+            <button class="button button-primary full-button" id="copy-btn" type="button">Copy content <span aria-hidden="true">▣</span></button>
+        </div>
+        <div class="result-footnote"><span>NOTE</span> Only open links from sources you trust.</div>
+    </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

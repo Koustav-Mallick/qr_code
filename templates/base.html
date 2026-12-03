@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f9f5">
+    <meta name="description" content="QR Studio is a simple workspace to generate, scan and manage QR codes.">
+    <title>{% block title %}QR Studio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body data-page="{{ active_page }}">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="QR Studio home">
+                <span class="brand-mark" aria-hidden="true">⌗</span>
+                <span class="brand-name">QR<span>STUDIO</span></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link {{ 'active' if active_page == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+                <a class="nav-link {{ 'active' if active_page == 'generator' else '' }}" href="{{ url_for('generator') }}">Generate QR</a>
+                <a class="nav-link {{ 'active' if active_page == 'scanner' else '' }}" href="{{ url_for('scanner') }}">Scan QR</a>
+                <a class="nav-link {{ 'active' if active_page == 'history' else '' }}" href="{{ url_for('history') }}">History</a>
+            </nav>
+
+            <a class="top-action" href="{{ url_for('generator') }}">Create a code <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-column footer-brand-column">
+                <a class="footer-brand" href="{{ url_for('home') }}" aria-label="QR Studio home">
+                    <span class="footer-brand-mark" aria-hidden="true">⌗</span>
+                    <span class="footer-brand-name">QR<span>STUDIO</span></span>
+                </a>
+                <p class="footer-tagline">CREATE. SCAN. SHARE.</p>
+                <p class="footer-description">A simple workspace for turning information into instant connections.</p>
+            </div>
+
+            <nav class="footer-column footer-explore" aria-label="Footer navigation">
+                <h2 class="footer-heading">EXPLORE</h2>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('generator') }}">Generate QR</a></li>
+                    <li><a href="{{ url_for('scanner') }}">Scan QR</a></li>
+                    <li><a href="{{ url_for('history') }}">QR History</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-column footer-contact">
+                <h2 class="footer-heading">GET IN TOUCH</h2>
+                <p class="footer-contact-copy">Need a hand? Choose a tool to get started, or revisit your recent activity whenever you need it.</p>
+                <a class="footer-contact-link" href="{{ url_for('generator') }}">Create a QR code <span aria-hidden="true">↗</span></a>
+                <a class="footer-contact-link" href="{{ url_for('scanner') }}">Scan a QR code <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="footer-column footer-quick-access">
+                <h2 class="footer-heading">FOLLOW THE FLOW</h2>
+                <div class="footer-shortcuts">
+                    <a class="footer-shortcut" href="{{ url_for('generator') }}" aria-label="Generate QR code" title="Generate QR code">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2M19 18v3M14 21h2" /></svg>
+                    </a>
+                    <a class="footer-shortcut" href="{{ url_for('scanner') }}" aria-label="Scan QR code" title="Scan QR code">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h8v8H8zM10 10h4v4h-4z" /></svg>
+                    </a>
+                    <a class="footer-shortcut" href="{{ url_for('history') }}" aria-label="Open QR history" title="Open QR history">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8M3 4v4h4M12 7v5l3 2" /></svg>
+                    </a>
+                    <a class="footer-shortcut" href="{{ url_for('home') }}" aria-label="Go to home" title="Go to home">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6" /></svg>
+                    </a>
+                </div>
+                <p class="footer-quick-note">Your tools. One place. Ready when you are.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 QR STUDIO. ALL RIGHTS RESERVED.</span>
+            <span>BUILT FOR QUICK CONNECTIONS.</span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
